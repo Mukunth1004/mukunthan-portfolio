@@ -1,77 +1,64 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { hero, ui } from "@/content";
+import { useEffect, useState } from "react";
+import { hero, links, ui } from "@/content";
 
-const sections = [
-  ["about", ui.nav.about],
-  ["work", ui.nav.work],
-  ["products", ui.nav.products],
-  ["open-source", ui.nav.openSource],
-  ["projects", ui.nav.projects],
-  ["contact", ui.nav.contact],
-] as const;
+const sections = ["about", "work", "products", "open-source", "stack", "projects", "contact"] as const;
+const labels = [ui.nav.about, ui.nav.work, ui.nav.products, ui.nav.openSource, ui.nav.stack, ui.nav.projects, ui.nav.contact];
 
 export function Header() {
   const [active, setActive] = useState("");
-  const nav = useRef<HTMLElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const read = () => {
       frame = 0;
-      const line = window.innerHeight * 0.4;
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const line = window.innerHeight * 0.45;
       let current = "";
-      for (const [id] of sections) {
+      for (const id of sections) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-      setActive(atEnd ? "contact" : current);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = "contact";
+      setActive(current);
     };
     const queue = () => (frame ||= requestAnimationFrame(read));
     read();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
+    /* Sections off screen stop animating. */
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) (e.target as HTMLElement).toggleAttribute("data-idle", !e.isIntersecting);
+    });
+    document.querySelectorAll("[data-live]").forEach((el) => io.observe(el));
     return () => {
       cancelAnimationFrame(frame);
+      io.disconnect();
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     };
   }, []);
 
-  /* One underline that slides to the section being read. */
   useEffect(() => {
-    const place = () => {
-      const list = nav.current;
-      const mark = bar.current;
-      if (!list || !mark) return;
-      const link = list.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`);
-      mark.style.opacity = link ? "1" : "0";
-      if (!link) return;
-      mark.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth / 100})`;
-      if (list.scrollWidth > list.clientWidth) {
-        list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
-      }
-    };
-    place();
-    document.fonts?.ready.then(place);
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    const nav = document.querySelector<HTMLElement>(".header nav");
+    const link = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (nav && link && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+    }
   }, [active]);
 
   return (
     <header className="header">
       <div className="wrap header-in">
-        <a href="#top" className="header-name" data-hidden={active ? undefined : ""}>{hero.name}</a>
-        <nav aria-label="Sections" ref={nav}>
-          {sections.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{label}</a>
+        <a href="#top" className="header-name">{hero.name}</a>
+        <nav aria-label="Sections">
+          {sections.map((id, i) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{labels[i]}</a>
           ))}
-          <span className="header-bar" ref={bar} aria-hidden="true" />
         </nav>
+        <a className="header-mail" href={links.email}>{ui.email}</a>
       </div>
+      <span className="progress" aria-hidden="true" />
     </header>
   );
 }

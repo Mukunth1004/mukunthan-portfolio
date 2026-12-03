@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { hero } from "@/content";
 import "./globals.css";
 
-const text = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap" });
-const code = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display", axes: ["wdth", "opsz"], display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
 
 const title = `${hero.name} · ${hero.role}`;
 const description = hero.tagline;
@@ -19,16 +20,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", url: "/", siteName: hero.name },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0f1218" },
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfd" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#080d1c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${text.variable} ${code.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${code.variable}`}>
       <body>{children}</body>
     </html>
   );

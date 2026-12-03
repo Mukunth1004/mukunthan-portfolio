@@ -128,24 +128,35 @@ export const links = {
 /* Interface labels, kept apart from the copy above. */
 export const ui = {
   skipToContent: "Skip to content",
-  nav: { about: "About", work: "Work", products: "Products", openSource: "Open source", projects: "Projects", contact: "Contact" },
-  headings: { about: "About", work: "Work", products: "Products", openSource: "Open source", stack: "Stack", projects: "Projects", contact: "Get in touch" },
+  nav: { about: "About", work: "Work", products: "Products", openSource: "Open source", stack: "Stack", projects: "Projects", contact: "Contact" },
+  headings: {
+    metrics: "In numbers",
+    about: "The systems behind the products",
+    work: "Where I've built them",
+    products: "Four Solana products I work on",
+    openSource: "Open source, in review",
+    stack: "One connected toolchain",
+    projects: "Projects I built end to end",
+    contact: "Have a backend that has to be right?",
+  },
   email: "Email me",
   github: "GitHub",
   linkedin: "LinkedIn",
   myPart: "My part",
+  visit: "Visit",
   viewPullRequest: "View pull request",
-  onGitHub: "on GitHub",
+  viewCode: "View code",
   copy: "Copy address",
   copied: "Copied",
 };
 
-/* Figure under the gateway point of the current role. */
-export const gatewayFigure = {
-  company: "CLR3",
-  source: "Gateway",
-  caption: "One customer stream closes. The others keep flowing.",
-};
+/* The architecture drawn in the About section: a rewording of the two paragraphs above. */
+export const system = [
+  { title: "Traders and developers", note: "Who uses the products", nodes: ["Solana apps", "Trading tools"] },
+  { title: "The platform that sells them", note: "Has to be right every time", nodes: ["Billing", "Provisioning", "Frontend when needed"] },
+  { title: "Infrastructure products", note: "What they connect to", nodes: ["RPC nodes", "Real-time data streams"] },
+  { title: "Built and run with", note: "Day to day", nodes: ["Rust", "TypeScript", "PostgreSQL", "Kubernetes", "CI/CD"] },
+];
 
 /* Timings from the pull request benchmark, drawn to the same scale. */
 export const benchmarks: Record<string, { before: { label: string; value: string }; after: { label: string; value: string }; ratio: number }> = {
