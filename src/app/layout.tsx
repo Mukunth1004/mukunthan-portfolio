@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { hero } from "@/content";
 import "./globals.css";
 
-const display = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-display", axes: ["wdth"], display: "swap" });
-const text = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+const text = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-text", weight: ["400", "500", "600"], display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const title = `${hero.name} · ${hero.role}`;
 const description = hero.tagline;
