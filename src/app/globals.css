@@ -14,7 +14,6 @@
   --em-first: 8.75;
   --em-rest: 5.67;
   --em-nodes: 7.66;
-  --em-quants: 6.37;
   --em-mail: 10.76;
 }
 
@@ -127,14 +126,11 @@
 .shreds h3 i { font-style: normal; font-weight: 200; }
 .shreds .visit { background: var(--shreds); color: var(--ink); }
 
-.quants { background: var(--white); padding: clamp(5rem, 9vw, 9rem) 0; }
-.quants h3 { margin-inline: var(--pad); font-weight: 900; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.045em; }
 .verbs { margin-block: clamp(2.5rem, 5vw, 5rem); font-family: var(--font-display), sans-serif; font-size: clamp(2.75rem, 9.4vw, 10rem); font-stretch: 66%; line-height: 0.95; text-transform: uppercase; white-space: nowrap; }
 .verbs span { display: block; width: max-content; padding-inline: var(--pad); border-top: 2px solid var(--ink); min-width: 100%; padding-block: 0.12em 0.04em; }
 .verbs span:nth-child(1) { font-weight: 200; }
 .verbs span:nth-child(2) { margin-left: 18vw; font-weight: 500; }
 .verbs span:nth-child(3) { margin-left: 36vw; font-weight: 900; color: var(--signal); border-bottom: 2px solid var(--ink); }
-.quants .facts { margin-left: auto; margin-right: var(--pad); max-width: 38rem; padding-left: var(--pad); }
 
 .preconfs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pad); padding: clamp(5rem, 8vw, 8rem) var(--pad); background: var(--pre); }
 .preconfs h3 { font-size: clamp(3.25rem, 7vw, 7.5rem); font-stretch: 88%; font-weight: 900; line-height: 0.86; letter-spacing: -0.03em; }
@@ -265,7 +261,6 @@
   .toolbox dl > div { grid-template-columns: minmax(0, 1fr); }
   .verbs span:nth-child(2) { margin-left: 8vw; }
   .verbs span:nth-child(3) { margin-left: 14vw; }
-  .quants .facts { margin-left: 0; }
   .pr-line strong { margin-left: 0; }
 }
 

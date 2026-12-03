@@ -128,7 +128,7 @@ function Facts({ p }: { p: (typeof products)[number] }) {
 }
 
 function Products() {
-  const [nodes, shreds, quants, preconfs] = products;
+  const [nodes, shreds, preconfs] = products;
   return (
     <section id="products" aria-labelledby="products-title">
       <h2 id="products-title" className="banner">{ui.products}</h2>
@@ -147,16 +147,6 @@ function Products() {
           <h3>Shred<wbr />Stream<i>.sh</i></h3>
           <Facts p={shreds} />
         </div>
-      </article>
-
-      <article className="case quants">
-        <h3 className="fit" style={vars({ "--em": "var(--em-quants)" })}><span>{quants.name}</span></h3>
-        <p className="verbs" aria-hidden="true">
-          <span>Ask the assistant</span>
-          <span>Backtest it</span>
-          <span>Trade it live</span>
-        </p>
-        <Facts p={quants} />
       </article>
 
       <article className="case preconfs">

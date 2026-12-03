@@ -4,10 +4,10 @@ export const hero = {
   name: "Mukunthan Karuppaiah S",
   role: "Backend & Infrastructure Engineer",
   tagline:
-    "I build and run the backend behind Solana infrastructure products: RPC and data streaming, trading tools, server provisioning and billing.",
+    "I build and run the backend behind Solana infrastructure products: RPC and data streaming, server provisioning and billing.",
   proof: [
     { value: "~1,900", label: "customer workspaces moved to a new platform" },
-    { value: "4", label: "Solana products I work on" },
+    { value: "3", label: "Solana products I work on" },
     { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
@@ -29,12 +29,6 @@ export const products = [
     url: "https://shredstream.sh",
     what: "Raw Solana shreds delivered over UDP",
     mine: "Subscriptions, key registration and trials",
-  },
-  {
-    name: "quants.sh",
-    url: "https://quants.sh",
-    what: "Solana trading with an AI assistant, backtesting and live trading",
-    mine: "Product site and dashboard",
   },
   {
     name: "PreConfs",
