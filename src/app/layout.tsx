@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
 import { hero } from "@/content";
 import "./globals.css";
 
-const sans = Mona_Sans({ subsets: ["latin"], variable: "--font-mona", axes: ["wdth"], display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const text = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap" });
+const code = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
 
 const title = `${hero.name} · ${hero.role}`;
 const description = hero.tagline;
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e10" },
-    { media: "(prefers-color-scheme: light)", color: "#eef0f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1218" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfd" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${text.variable} ${code.variable}`}>
       <body>{children}</body>
     </html>
   );

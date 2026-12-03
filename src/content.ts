@@ -1,21 +1,47 @@
-// Single source of copy for the portfolio. GitHub README and LinkedIn use the same text.
+// Single source of copy for the portfolio. The GitHub README and LinkedIn use the same text.
 
 export const hero = {
   name: "Mukunthan Karuppaiah S",
   role: "Backend & Infrastructure Engineer",
   tagline:
-    "I build the systems behind Solana data products: streaming gateways, server and GPU provisioning, billing, and the platforms customers use on top.",
+    "I build and run the backend behind Solana infrastructure products: RPC and data streaming, trading tools, server provisioning and billing.",
   proof: [
-    { value: "~1,900", label: "customer workspaces migrated to a new multi-tenant platform" },
-    { value: "4,168", label: "automated tests guarding one production monorepo" },
-    { value: "~50x", label: "faster row decoding, open-source PR to Apache Arrow" },
+    { value: "~1,900", label: "customer workspaces moved to a new platform" },
+    { value: "4", label: "live Solana products I work on" },
+    { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
 
 export const about = [
-  "I work where blockchain infrastructure meets product: Solana gRPC and shred streams, RPC platforms, Kubernetes, bare-metal servers and the billing that ties them together.",
-  "Most of my week is backend and infrastructure: Rust and TypeScript services, PostgreSQL, Kubernetes jobs and CI/CD. I also ship the frontends when a product needs one.",
-  "I care about systems that are boring in production: idempotent payments, migrations with a rollback plan, and every auth or billing change reviewed before it ships.",
+  "I'm a backend and infrastructure engineer at CLR3, where I work on Solana infrastructure products used by traders and developers: RPC nodes, real-time data streams and the platform that sells them.",
+  "Day to day that means Rust and TypeScript services, PostgreSQL, Kubernetes and CI/CD, plus the billing and provisioning that has to be right every time. I build the frontend too when a product needs one.",
+];
+
+export const products = [
+  {
+    name: "NoLimitNodes",
+    url: "https://nolimitnodes.com",
+    what: "Solana RPC nodes, Yellowstone gRPC and ShredStream",
+    mine: "Platform migration, billing and gateway controls",
+  },
+  {
+    name: "ShredStream.sh",
+    url: "https://shredstream.sh",
+    what: "Raw Solana shreds delivered over UDP",
+    mine: "Subscriptions, key registration and trials",
+  },
+  {
+    name: "quants.sh",
+    url: "https://quants.sh",
+    what: "Solana trading with an AI assistant, backtesting and live trading",
+    mine: "Product site and dashboard",
+  },
+  {
+    name: "PreConfs",
+    url: "https://preconfs.io",
+    what: "Solana preconfirmations over gRPC",
+    mine: "Launch in two days: docs, client SDK examples, site",
+  },
 ];
 
 export const experience = [
@@ -23,83 +49,72 @@ export const experience = [
     company: "CLR3",
     role: "Backend & Infrastructure Engineer",
     period: "Feb 2026 – Present",
-    summary:
-      "Solana infrastructure and the multi-brand platform that sells it: RPC, gRPC and shred streams, servers and GPU compute.",
     points: [
-      "Migrated a Solana RPC provider's customer base (~1,900 workspaces) onto a new multi-tenant platform: PostgreSQL tenant isolation, per-workspace switches, a pilot phase and rollback rules.",
-      "Added per-connection kill to the Rust streaming gateway: operators list and close one live gRPC or WebSocket stream without touching the others, using Redis markers and a poller.",
-      "Designed the billing engine: Stripe subscriptions and add-ons, on-chain USDC/SOL payments, idempotent provisioning from webhooks and nightly reconcile jobs on Kubernetes.",
+      "Led the move of ~1,900 customer workspaces onto a new multi-tenant platform, rolled out in stages with a rollback path for every workspace.",
+      "Built live connection controls for the Rust gRPC and WebSocket gateway, so one customer stream can be closed without affecting anyone else.",
+      "Designed card and crypto billing: Stripe subscriptions, on-chain USDC/SOL payments, and provisioning that never charges or grants access twice.",
     ],
-    stack: ["Rust", "TypeScript", "Solana", "gRPC", "PostgreSQL", "Redis", "Kubernetes", "Stripe", "Firecracker", "GitLab CI"],
+    stack: ["Rust", "TypeScript", "Solana", "gRPC", "PostgreSQL", "Redis", "Kubernetes", "Stripe"],
   },
   {
     company: "Soft Suave Technologies",
     role: "Software Development Engineer",
     period: "Aug 2025 – Jan 2026",
-    summary: "Full-stack product engineering: Python and Node.js backends, React and Next.js frontends.",
     points: [
-      "Built FastAPI and Node.js REST services on PostgreSQL for client products.",
-      "Added Redis caching and async database migrations to keep releases zero-downtime.",
-      "Containerised services with Docker and deployed them through GitLab CI/CD with Helm.",
+      "Built REST APIs in FastAPI and Node.js backed by PostgreSQL.",
+      "Added Redis caching to busy endpoints and ran database migrations without downtime.",
+      "Packaged services in Docker and released them through GitLab CI/CD and Helm.",
     ],
-    stack: ["Python", "FastAPI", "Node.js", "React", "Next.js", "PostgreSQL", "Docker"],
+    stack: ["Python", "FastAPI", "Node.js", "PostgreSQL", "Redis", "Docker"],
   },
 ];
 
 export const openSource = [
   {
     repo: "apache/arrow-rs",
-    title: "perf(arrow-row): skip the per-element probe when decoding FixedSizeList",
+    title: "Faster row decoding for fixed-size lists",
     url: "https://github.com/apache/arrow-rs/pull/12540",
+    number: 12540,
     status: "In review",
     lang: "Rust",
-    summary:
-      "Row decoding probed every list element by building a one-row array. Fixed-width types now split each row into equal chunks.",
-    impact: "6.23 ms → 123 µs on 8-value lists, 153 ms → 5.6 ms on 768-value lists",
+    impact: "Up to 50x faster (6.23 ms → 123 µs)",
   },
   {
     repo: "python/mypy",
-    title: "Fix crash when merging conditional overloads after an unrelated statement",
+    title: "Fix a crash when merging conditional overloads",
     url: "https://github.com/python/mypy/pull/22593",
+    number: 22593,
     status: "In review",
     lang: "Python",
-    summary:
-      "A stale name in the overload merger popped the wrong statement, crashing mypy or silently dropping an if body. Removed the state instead of patching it.",
-    impact: "Crash and false positives fixed in both parsers; 8,176 type-check tests pass",
+    impact: "Crash fixed in both parsers",
   },
 ];
+
+export const stack = {
+  Languages: ["Rust", "TypeScript", "Python", "SQL"],
+  Infrastructure: ["Kubernetes", "Docker", "Linux", "GitLab CI", "GitHub Actions", "Nginx"],
+  Data: ["PostgreSQL", "Redis", "pgvector"],
+  Web3: ["Solana", "gRPC", "WebSockets", "Stripe"],
+  Frameworks: ["Node.js", "FastAPI", "Next.js", "React"],
+};
 
 export const projects = [
   {
     name: "NeuralServe",
-    summary: "Transformer inference service: fine-tuned DistilBERT exported to ONNX, served by FastAPI with dynamic batching.",
-    points: [
-      "ONNX Runtime graph optimisation with a PyTorch fallback",
-      "Dynamic padding and batching with Rust-backed Hugging Face tokenizers",
-      "Latency and throughput metrics, async PostgreSQL inference logs, Docker and CI",
-    ],
-    stack: ["Python", "PyTorch", "ONNX Runtime", "FastAPI", "PostgreSQL", "Docker"],
+    summary: "Transformer inference on ONNX Runtime behind FastAPI, with dynamic batching and latency metrics.",
+    stack: ["Python", "ONNX Runtime", "FastAPI", "PostgreSQL"],
     repo: "https://github.com/Mukunth1004/NeuralServe",
   },
   {
     name: "AI Document Intelligence",
-    summary: "Retrieval-augmented Q&A over PDF, DOCX, TXT and Markdown with pgvector search and Redis caching.",
-    points: [
-      "Chunking, embeddings and vector search in PostgreSQL with pgvector",
-      "Async FastAPI backend with JWT auth and Redis response caching",
-      "Next.js frontend with TanStack Query",
-    ],
-    stack: ["FastAPI", "pgvector", "Redis", "Next.js", "LLM"],
+    summary: "Ask questions across PDF, DOCX and Markdown files, answered with pgvector search and Redis caching.",
+    stack: ["FastAPI", "pgvector", "Redis", "Next.js"],
     repo: "https://github.com/Mukunth1004/ai-document-intelligence",
   },
   {
     name: "CloudDeployX",
-    summary: "FastAPI service shipped to Google Cloud Run through a GitHub Actions pipeline.",
-    points: [
-      "Test, build, push to Artifact Registry and deploy on every merge",
-      "Multi-stage Docker image, health checks and structured logging",
-    ],
-    stack: ["FastAPI", "Docker", "GitHub Actions", "Cloud Run"],
+    summary: "A FastAPI service that ships to Google Cloud Run on every merge through GitHub Actions.",
+    stack: ["Docker", "GitHub Actions", "Cloud Run"],
     repo: "https://github.com/Mukunth1004/CloudDeployX",
   },
 ];
@@ -110,31 +125,29 @@ export const links = {
   email: "mailto:mukunth.s1004@gmail.com",
 };
 
-/* ---------------------------------------------------------------------------
- * Interface text added by the design build (not part of the shared copy above).
- * ------------------------------------------------------------------------- */
+/* Interface labels, kept apart from the copy above. */
 export const ui = {
   skipToContent: "Skip to content",
-  nav: { about: "About", experience: "Experience", openSource: "Open source", projects: "Projects", contact: "Contact" },
-  headings: { about: "About", experience: "Work", openSource: "Open source", projects: "Projects", footer: "Write to me." },
-  heroPrimary: "Email me",
-  heroSecondary: "GitHub",
-  linkLabels: { github: "GitHub", linkedin: "LinkedIn", email: "Email" },
+  nav: { about: "About", work: "Work", products: "Products", openSource: "Open source", projects: "Projects", contact: "Contact" },
+  headings: { about: "About", work: "Work", products: "Products", openSource: "Open source", stack: "Stack", projects: "Projects", contact: "Get in touch" },
+  email: "Email me",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  myPart: "My part",
   viewPullRequest: "View pull request",
-  viewCode: "View on GitHub",
-  morePoints: "more from this role",
-  fewerPoints: "Show less",
-  visualCaption: "Illustration: shreds arrive out of order, and the missing ones are rebuilt from the rest.",
+  onGitHub: "on GitHub",
+  copy: "Copy address",
+  copied: "Copied",
 };
 
-/* Request paths drawn on the project cards, taken from each repository's README. */
-export const projectFlows: Record<string, string[]> = {
-  NeuralServe: ["Request", "Tokenizer", "ONNX Runtime", "PostgreSQL log"],
-  "AI Document Intelligence": ["Document", "Embeddings", "pgvector", "Answer"],
-  CloudDeployX: ["git push", "Tests", "Image", "Cloud Run"],
+/* Figure under the gateway point of the current role. */
+export const gatewayFigure = {
+  company: "CLR3",
+  source: "Gateway",
+  caption: "One customer stream closes. The others keep flowing.",
 };
 
-/* After/before time ratios for the bars, in the order of the clauses in `impact` (from the PR benchmarks). */
-export const benchmarkRatios: Record<string, number[]> = {
-  "apache/arrow-rs": [123 / 6230, 5.57 / 153.5],
+/* Timings from the pull request benchmark, drawn to the same scale. */
+export const benchmarks: Record<string, { before: { label: string; value: string }; after: { label: string; value: string }; ratio: number }> = {
+  "apache/arrow-rs": { before: { label: "Before", value: "6.23 ms" }, after: { label: "After", value: "123 µs" }, ratio: 123 / 6230 },
 };

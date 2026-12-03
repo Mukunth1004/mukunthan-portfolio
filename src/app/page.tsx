@@ -1,53 +1,44 @@
-import { ArrowUpRight, EnvelopeSimple, GithubLogo, GitPullRequest, LinkedinLogo, Plus } from "@phosphor-icons/react/dist/ssr";
-import { about, benchmarkRatios, experience, hero, links, openSource, projectFlows, projects, ui } from "@/content";
-import { ShredField } from "@/components/ShredField";
+import { ArrowUpRight, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import { about, benchmarks, experience, gatewayFigure, hero, links, openSource, products, projects, stack, ui } from "@/content";
+import { CopyAddress } from "@/components/CopyAddress";
+import { Header } from "@/components/Header";
 
-const mail = links.email.replace("mailto:", "");
-const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+const address = links.email.replace("mailto:", "");
+const host = (url: string) => url.replace(/^https:\/\//, "");
 const ext = { target: "_blank", rel: "noreferrer" } as const;
-const v = (vars: Record<string, string | number>) => vars as React.CSSProperties;
+const vars = (v: Record<string, string | number>) => v as React.CSSProperties;
 
-function Nav() {
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <header className="nav">
-      <a href="#top" className="nav-name">{hero.name.split(" ")[0]}</a>
-      <nav aria-label="Sections">
-        <a href="#about">{ui.nav.about}</a>
-        <a href="#experience">{ui.nav.experience}</a>
-        <a href="#open-source">{ui.nav.openSource}</a>
-        <a href="#projects">{ui.nav.projects}</a>
-      </nav>
-      <a href="#contact" className="nav-contact">{ui.nav.contact}</a>
-    </header>
+    <section id={id} className="section wrap" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <div className="section-body">{children}</div>
+    </section>
+  );
+}
+
+function Rise({ step, children }: { step: number; children: React.ReactNode }) {
+  return (
+    <span className="mask">
+      <span className="rise" style={vars({ "--step": step })}>{children}</span>
+    </span>
   );
 }
 
 function Hero() {
-  const [first, ...others] = hero.name.split(" ");
-  const last = others.join(" ");
   return (
-    <section className="hero" id="top">
-      <div className="hero-visual">
-        <ShredField />
-        <p className="hero-caption">{ui.visualCaption}</p>
+    <section className="hero wrap" id="top">
+      <h1><Rise step={0}>{hero.name}</Rise></h1>
+      <p className="hero-role"><Rise step={1}>{hero.role}</Rise></p>
+      <p className="hero-tagline enter" style={vars({ "--step": 2 })}>{hero.tagline}</p>
+      <div className="actions enter" style={vars({ "--step": 3 })}>
+        <a className="button" href={links.email}><EnvelopeSimple size={18} aria-hidden="true" />{ui.email}</a>
+        <a className="link" href={links.github} {...ext}><GithubLogo size={18} aria-hidden="true" />{ui.github}</a>
+        <a className="link" href={links.linkedin} {...ext}><LinkedinLogo size={18} aria-hidden="true" />{ui.linkedin}</a>
       </div>
-      <div className="wrap hero-copy">
-        <p className="hero-role rise" style={v({ "--d": "0ms" })}>{hero.role}</p>
-        <h1 className="hero-name rise" style={v({ "--d": "60ms", "--len": Math.max(first.length, last.length) })}>
-          <span>{first}</span> <span>{last}</span>
-        </h1>
-        <div className="hero-row rise" style={v({ "--d": "140ms" })}>
-          <p className="hero-tagline">{hero.tagline}</p>
-          <div className="hero-actions">
-            <a className="btn btn-solid" href={links.email}><EnvelopeSimple size={18} aria-hidden />{ui.heroPrimary}</a>
-            <a className="btn" href={links.github} {...ext}><GithubLogo size={18} aria-hidden />{ui.heroSecondary}</a>
-            <a className="btn btn-icon" href={links.linkedin} {...ext} aria-label={ui.linkLabels.linkedin}><LinkedinLogo size={20} aria-hidden /></a>
-          </div>
-        </div>
-      </div>
-      <ul className="wrap proof">
+      <ul className="proof">
         {hero.proof.map((p, i) => (
-          <li key={p.label} className="rise" style={v({ "--d": `${220 + i * 55}ms` })}>
+          <li key={p.value} className="enter" style={vars({ "--step": 4 + i })}>
             <strong>{p.value}</strong>
             <span>{p.label}</span>
           </li>
@@ -57,181 +48,172 @@ function Hero() {
   );
 }
 
-function About() {
-  const sentences = about.map((s) => s.split(" "));
-  const total = sentences.reduce((n, s) => n + s.length, 0);
-  let i = 0;
+/* Five customer streams leave one gateway; one is closed and reopened while the rest carry on. */
+function Gateway() {
   return (
-    <section className="section" id="about" aria-labelledby="about-h">
-      <div className="wrap">
-        <h2 id="about-h" className="label">{ui.headings.about}</h2>
-        <div className="statement" style={v({ "--n": total })}>
-          {sentences.map((words, s) => (
-            <p key={s}>
-              {words.map((word) => {
-                const n = i++;
-                return <span key={n} className="word" style={v({ "--i": n })}>{word} </span>;
-              })}
-            </p>
+    <figure className="gateway">
+      <div className="gateway-plot" aria-hidden="true">
+        <span className="gateway-source">{gatewayFigure.source}</span>
+        <div className="gateway-lanes">
+          {[2.6, 3.4, 2.9, 3.8, 3.1].map((speed, i) => (
+            <div key={speed} className={i === 2 ? "lane lane-closing" : "lane"} style={vars({ "--speed": `${speed}s` })}>
+              <span className="lane-flow" />
+              {i === 2 && <span className="lane-cut" />}
+            </div>
           ))}
         </div>
       </div>
-    </section>
+      <figcaption>{gatewayFigure.caption}</figcaption>
+    </figure>
   );
 }
 
-const VISIBLE = 4;
-const Points = ({ items }: { items: string[] }) => (
-  <ul className="duties">{items.map((p) => <li key={p}>{p}</li>)}</ul>
-);
-
-function Experience() {
+function Work() {
   return (
-    <section className="section" id="experience" aria-labelledby="work-h">
-      <div className="wrap">
-        <h2 id="work-h" className="title">{ui.headings.experience}</h2>
-        {experience.map((job, i) => (
-          <article className={`job ${i === 0 ? "job-lead" : ""}`} key={job.company}>
-            <div className="job-side">
+    <Section id="work" title={ui.headings.work}>
+      <ol className="timeline">
+        {experience.map((job) => (
+          <li key={job.company} className="job">
+            <header>
               <h3>{job.company}</h3>
+              <p className="job-period">{job.period}</p>
               <p className="job-role">{job.role}</p>
-              <p className="mono dim">{job.period}</p>
-              <ul className="stack mono">{job.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-            </div>
-            <div className="job-body">
-              <p className="job-summary">{job.summary}</p>
-              <Points items={job.points.slice(0, VISIBLE)} />
-              {job.points.length > VISIBLE && (
-                <details className="rest">
-                  <summary>
-                    <Plus size={16} aria-hidden />
-                    <span className="when-closed">{job.points.length - VISIBLE} {ui.morePoints}</span>
-                    <span className="when-open">{ui.fewerPoints}</span>
-                  </summary>
-                  <Points items={job.points.slice(VISIBLE)} />
-                </details>
-              )}
-            </div>
-          </article>
+            </header>
+            <ul className="points">
+              {job.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+            {job.company === gatewayFigure.company && <Gateway />}
+            <p className="job-stack">{job.stack.join(", ")}</p>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </Section>
+  );
+}
+
+function Products() {
+  return (
+    <Section id="products" title={ui.headings.products}>
+      <ul className="rows products">
+        {products.map((p) => (
+          <li key={p.name} className="row">
+            <a href={p.url} {...ext}>
+              <span className="product-id">
+                <h3><span className="draw">{p.name}</span></h3>
+                <span className="product-host">{host(p.url)}</span>
+              </span>
+              <span className="product-text">
+                <span className="product-what">{p.what}</span>
+                <span className="product-mine">{ui.myPart}: {p.mine}</span>
+              </span>
+              <ArrowUpRight className="nudge" size={22} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function Benchmark({ repo }: { repo: string }) {
+  const b = benchmarks[repo];
+  if (!b) return null;
+  return (
+    <dl className="bench" style={vars({ "--ratio": b.ratio })}>
+      {[["before", b.before], ["after", b.after]].map(([key, side]) => {
+        const s = side as typeof b.before;
+        return (
+          <div key={key as string} className={`bench-run bench-${key}`}>
+            <dt>{s.label}</dt>
+            <dd className="bench-track" aria-hidden="true"><span /></dd>
+            <dd className="bench-value">{s.value}</dd>
+          </div>
+        );
+      })}
+    </dl>
   );
 }
 
 function OpenSource() {
   return (
-    <section className="section" id="open-source" aria-labelledby="oss-h">
-      <div className="wrap">
-        <h2 id="oss-h" className="title">{ui.headings.openSource}</h2>
-        <div className="pulls">
-          {openSource.map((item) => {
-            const ratios = benchmarkRatios[item.repo];
-            const clauses = item.impact.split(/(?<=[,;]) /);
-            return (
-              <article className="pull reveal" key={item.url}>
-                <div className="pull-head mono">
-                  <span className="repo">{item.repo}</span>
-                  <span>{item.lang}</span>
-                  <span className="status"><GitPullRequest size={15} aria-hidden />{item.status}</span>
-                </div>
-                <div className={`impact ${ratios ? "impact-bench" : ""}`}>
-                  {clauses.map((c, i) => (
-                    <p key={c}>
-                      {c}{" "}
-                      {ratios?.[i] !== undefined && (
-                        <span className="bars" aria-hidden="true">
-                          <span className="bar bar-before" style={v({ "--w": 1 })} />
-                          <span className="bar bar-after" style={v({ "--w": ratios[i] })} />
-                        </span>
-                      )}
-                    </p>
-                  ))}
-                </div>
-                <h3>{item.title}</h3>
-                <p className="dim">{item.summary}</p>
-                <a className="more" href={item.url} {...ext}>
-                  {ui.viewPullRequest}<span className="sr-only"> ({item.repo})</span><ArrowUpRight size={16} aria-hidden />
-                </a>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <Section id="open-source" title={ui.headings.openSource}>
+      <ul className="rows">
+        {openSource.map((pr) => (
+          <li key={pr.url} className="row pr">
+            <div className="pr-head">
+              <a className="icon-link" href={pr.url} {...ext} aria-label={`${pr.repo} #${pr.number} ${ui.onGitHub}`}>
+                <GithubLogo size={22} aria-hidden="true" />
+              </a>
+              <p className="pr-repo">{pr.repo} <span>#{pr.number}</span></p>
+              <p className="pr-meta"><span className="pr-status">{pr.status}</span><span>{pr.lang}</span></p>
+            </div>
+            <h3>{pr.title}</h3>
+            <p className="pr-impact">{pr.impact}</p>
+            <Benchmark repo={pr.repo} />
+            <a className="link go" href={pr.url} {...ext}>{ui.viewPullRequest}<ArrowUpRight className="nudge" size={18} aria-hidden="true" /></a>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
 function Projects() {
   return (
-    <section className="section" id="projects" aria-labelledby="proj-h">
-      <div className="wrap">
-        <h2 id="proj-h" className="title">{ui.headings.projects}</h2>
-        <div className="projects">
-          {projects.map((p) => {
-            const flow = projectFlows[p.name] ?? [];
-            return (
-              <article className="project reveal" key={p.name}>
-                <h3>{p.name}</h3>
-                <p className="project-summary">{p.summary}</p>
-                <ol className="flow mono" style={v({ "--steps": flow.length })}>
-                  {flow.map((step) => <li key={step}>{step}</li>)}
-                </ol>
-                <ul className="points">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                <ul className="stack mono">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-                <a className="more" href={p.repo} {...ext}>
-                  {ui.viewCode}<span className="sr-only"> ({p.name})</span><ArrowUpRight size={16} aria-hidden />
-                </a>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  const rows = [
-    { label: ui.linkLabels.github, text: bare(links.github), url: links.github },
-    { label: ui.linkLabels.linkedin, text: bare(links.linkedin), url: links.linkedin },
-    { label: ui.linkLabels.email, text: mail, url: links.email },
-  ];
-  return (
-    <footer className="footer" id="contact">
-      <div className="wrap">
-        <h2 className="footer-title">{ui.headings.footer}</h2>
-        <a className="footer-mail" href={links.email}>{mail}</a>
-        <ul className="footer-links">
-          {rows.map((l) => (
-            <li key={l.url}>
-              <a href={l.url} {...(l.url.startsWith("http") ? ext : {})}>
-                <span className="dim">{l.label}</span>
-                <span>{l.text}</span>
-                <ArrowUpRight size={18} aria-hidden />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="dim mono sign">{hero.name}, {hero.role}</p>
-      </div>
-    </footer>
+    <Section id="projects" title={ui.headings.projects}>
+      <ul className="rows">
+        {projects.map((p) => (
+          <li key={p.name} className="row project">
+            <div>
+              <h3>{p.name}</h3>
+              <p className="project-summary">{p.summary}</p>
+              <p className="project-stack">{p.stack.join(", ")}</p>
+            </div>
+            <a className="icon-link" href={p.repo} {...ext} aria-label={`${p.name} ${ui.onGitHub}`}>
+              <GithubLogo size={22} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
 export default function Page() {
   return (
     <>
-      <a href="#main" className="skip">{ui.skipToContent}</a>
-      <Nav />
+      <a className="skip" href="#main">{ui.skipToContent}</a>
+      <Header />
       <main id="main">
         <Hero />
-        <About />
-        <Experience />
+        <Section id="about" title={ui.headings.about}>
+          <div className="about">{about.map((p) => <p key={p}>{p}</p>)}</div>
+        </Section>
+        <Work />
+        <Products />
         <OpenSource />
+        <Section id="stack" title={ui.headings.stack}>
+          <div className="stack">
+            {Object.entries(stack).map(([group, items]) => (
+              <div key={group}>
+                <h3>{group}</h3>
+                <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </Section>
         <Projects />
       </main>
-      <Footer />
+      <footer id="contact" className="contact wrap">
+        <h2>{ui.headings.contact}</h2>
+        <a className="contact-mail" href={links.email}><span className="draw">{address}</span></a>
+        <div className="actions">
+          <CopyAddress address={address} />
+          <a className="link" href={links.github} {...ext}><GithubLogo size={18} aria-hidden="true" />{ui.github}</a>
+          <a className="link" href={links.linkedin} {...ext}><LinkedinLogo size={18} aria-hidden="true" />{ui.linkedin}</a>
+        </div>
+        <p className="contact-sign">{hero.name}, {hero.role}</p>
+      </footer>
     </>
   );
 }
