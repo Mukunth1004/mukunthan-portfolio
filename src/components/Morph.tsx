@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const N = 1600;
+const N = 2400;
 const TAU = Math.PI * 2;
 type P = [number, number, number];
 
@@ -12,7 +12,7 @@ const shapes: ((i: number, t: number) => P)[] = [
   (i) => {
     const layer = i % 5;
     const k = Math.floor(i / 5);
-    return [((k % 20) / 19 - 0.5) * 1.5, (layer - 2) * 0.36, (Math.floor(k / 20) / 15 - 0.5) * 1.15];
+    return [((k % 24) / 23 - 0.5) * 1.9, (layer - 2) * 0.36, (Math.floor(k / 24) / 19 - 0.5) * 1.3];
   },
   // Solana infrastructure: a network of nodes with an orbit
   (i, t) => {
@@ -22,7 +22,7 @@ const shapes: ((i: number, t: number) => P)[] = [
     }
     const y = 1 - (2 * (i + 0.5)) / N;
     const r = Math.sqrt(1 - y * y);
-    const a = i * 2.399963;
+    const a = i * 2.399963 + t * 0.22;
     return [Math.cos(a) * r * 0.88, y * 0.88, Math.sin(a) * r * 0.88];
   },
   // real-time data pipelines: braided streams that flow
@@ -31,12 +31,12 @@ const shapes: ((i: number, t: number) => P)[] = [
     const u = (((Math.floor(i / 8) / (N / 8) + t * 0.07) % 1) - 0.5) * 2;
     const a = (strand / 8) * TAU + u * 3.4;
     const r = 0.16 + 0.4 * u * u;
-    return [u * 1.35, Math.sin(a) * r, Math.cos(a) * r];
+    return [u * 1.9, Math.sin(a) * r * 1.2, Math.cos(a) * r * 1.2];
   },
   // developer platforms: a surface that responds
   (i, t) => {
-    const x = ((i % 40) / 39 - 0.5) * 2.1;
-    const z = (Math.floor(i / 40) / 39 - 0.5) * 2.1;
+    const x = ((i % 48) / 47 - 0.5) * 3;
+    const z = (Math.floor(i / 48) / 49 - 0.5) * 2.4;
     return [x, Math.sin(Math.hypot(x, z) * 5.5 - t * 2.4) * 0.2, z];
   },
 ];
@@ -56,6 +56,7 @@ export function Morph({ shape }: { shape: number }) {
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const area = el.closest("section")!;
 
     const pos = Array.from({ length: N }, () => [(Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4]);
     const ease = Array.from({ length: N }, () => 0.035 + Math.random() * 0.075);
@@ -64,17 +65,20 @@ export function Morph({ shape }: { shape: number }) {
     let frame = 0;
     let t = 0;
     let last = 0;
-    let yaw = 0.6;
-    let spin = 0.0022;
+    let yaw = 0.2;
+    let spin = 0;
     let tilt = 0.42;
     let drag: { x: number; y: number } | null = null;
     let mouse: { x: number; y: number } | null = null;
 
     const draw = (snap: boolean) => {
       ctx.clearRect(0, 0, w, h);
-      const scale = Math.min(w / 3, h / 2.35);
-      const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(tilt), sx = Math.sin(tilt);
+      const scale = Math.max(Math.min(w / 2.6, h / 2), Math.min(h / 3.1, 230));
+      // a slow sway, so flat shapes are never seen edge-on unless dragged there
+      const view = yaw + Math.sin(t * 0.22) * 0.45;
+      const cy = Math.cos(view), sy = Math.sin(view), cx = Math.cos(tilt), sx = Math.sin(tilt);
       const make = shapes[wanted.current];
+      ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < N; i++) {
         const goal = make(i, t);
         const p = pos[i];
@@ -89,8 +93,8 @@ export function Morph({ shape }: { shape: number }) {
         if (mouse) {
           const dx = px - mouse.x, dy = py - mouse.y;
           const d = Math.hypot(dx, dy);
-          if (d < 90 && d > 0) {
-            const push = ((90 - d) / 90) ** 2 * 34;
+          if (d < 140 && d > 0) {
+            const push = ((140 - d) / 140) ** 2 * 60;
             px += (dx / d) * push;
             py += (dy / d) * push;
           }
@@ -98,9 +102,9 @@ export function Morph({ shape }: { shape: number }) {
         const near = Math.min(1, Math.max(0, (1.3 - z) / 2.4));
         // a few points carry the signal and light up in passing
         const hot = i % 23 === 0 && Math.sin(t * 2.2 + i) > 0.55;
-        ctx.globalAlpha = 0.22 + near * 0.78;
-        ctx.fillStyle = hot ? "#00b39f" : near > 0.55 ? "#3047ff" : "#7684d8";
-        const size = (hot ? 3.4 : 1.2 + near * 1.7) * f;
+        ctx.globalAlpha = 0.34 + near * 0.66;
+        ctx.fillStyle = hot ? "#d6e6ff" : near > 0.55 ? "#3d84ff" : "#5b6b85";
+        const size = (hot ? 4 : 1.4 + near * 2) * f;
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
@@ -112,7 +116,7 @@ export function Morph({ shape }: { shape: number }) {
       t += dt;
       if (!drag) {
         yaw += spin;
-        spin += (0.0022 - spin) * 0.03;
+        spin *= 0.95;
       }
       draw(false);
       frame = requestAnimationFrame(tick);
@@ -128,10 +132,14 @@ export function Morph({ shape }: { shape: number }) {
       draw(still);
     };
 
-    const at = (e: PointerEvent) => ({ x: e.offsetX, y: e.offsetY });
+    const at = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      return { x: e.clientX - box.left, y: e.clientY - box.top };
+    };
     const down = (e: PointerEvent) => {
+      if ((e.target as Element).closest("a, button")) return;
       drag = at(e);
-      el.setPointerCapture(e.pointerId);
+      area.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
       const now = at(e);
@@ -146,11 +154,11 @@ export function Morph({ shape }: { shape: number }) {
     };
     const up = () => (drag = null);
     const leave = () => (mouse = null);
-    el.addEventListener("pointerdown", down);
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", up);
-    el.addEventListener("pointerleave", leave);
+    area.addEventListener("pointerdown", down);
+    area.addEventListener("pointermove", move);
+    area.addEventListener("pointerup", up);
+    area.addEventListener("pointercancel", up);
+    area.addEventListener("pointerleave", leave);
 
     const resize = new ResizeObserver(size);
     resize.observe(el);
@@ -167,11 +175,11 @@ export function Morph({ shape }: { shape: number }) {
       cancelAnimationFrame(frame);
       resize.disconnect();
       seen.disconnect();
-      el.removeEventListener("pointerdown", down);
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", up);
-      el.removeEventListener("pointerleave", leave);
+      area.removeEventListener("pointerdown", down);
+      area.removeEventListener("pointermove", move);
+      area.removeEventListener("pointerup", up);
+      area.removeEventListener("pointercancel", up);
+      area.removeEventListener("pointerleave", leave);
     };
   }, []);
 

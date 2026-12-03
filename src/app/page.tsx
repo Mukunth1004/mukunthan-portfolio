@@ -3,8 +3,9 @@ import {
   siDocker, siFastapi, siGithubactions, siGitlab, siKubernetes, siLinux, siNextdotjs, siNginx, siNodedotjs,
   siPostgresql, siPython, siReact, siRedis, siRust, siSolana, siStripe, siTypescript,
 } from "simple-icons";
-import { about, benchmark, experience, hero, links, openSource, products, projects, stack, ui } from "@/content";
-import { Code } from "@/components/Code";
+import { about, benchmark, experience, hero, links, openSource, products, stack, ui } from "@/content";
+import { Effects } from "@/components/Effects";
+import { Explorer } from "@/components/Explorer";
 import { CopyAddress } from "@/components/CopyAddress";
 import { Header } from "@/components/Header";
 import { Intro } from "@/components/Intro";
@@ -20,38 +21,45 @@ const marks: Record<string, { path: string }> = {
 };
 const glyphs: Record<string, typeof Database> = { SQL: Database, pgvector: Database, gRPC: Plugs, WebSockets: Plugs };
 
-function Hero() {
+const delay = (ms: number) => ({ transitionDelay: `${ms}ms` });
+
+function Ticker() {
+  const items = Object.values(stack).flat();
   return (
-    <section id="top" className="hero">
-      <Intro />
-      <dl className="wrap facts" aria-label={ui.facts}>
-        {hero.proof.map((p) => (
-          <div key={p.value}>
-            <dt>{p.value}</dt>
-            <dd>{p.label}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <div className="ticker" aria-hidden="true">
+      {[0, 1].map((n) => (
+        <ul key={n}>
+          {items.map((item) => <li key={item}><Mark name={item} />{item}</li>)}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
+function Mark({ name }: { name: string }) {
+  const mark = marks[name];
+  const Glyph = glyphs[name] ?? TerminalWindow;
+  return mark ? <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={mark.path} /></svg> : <Glyph size={16} aria-hidden="true" />;
+}
+
+function Facts() {
+  return (
+    <dl className="wrap facts" aria-label={ui.facts}>
+      {hero.proof.map((p, i) => (
+        <div key={p.value} data-reveal="" style={delay(i * 90)}>
+          <dt data-count={p.value}>{p.value}</dt>
+          <dd>{p.label}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 function Head({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
-    <div className="head">
+    <div className="head" data-reveal="">
       <h2 id={id}>{title}</h2>
       {note && <p>{note}</p>}
-    </div>
-  );
-}
-
-function Stage({ p }: { p: (typeof products)[number] }) {
-  return (
-    <div className="stage" aria-hidden="true">
-      <div className="shot">
-        <img src={`/work/${p.shot.slug}-long.jpg`} alt="" width={1800} height={p.shot.height} loading="lazy" decoding="async" />
-      </div>
-      {p.id === "pre" && <img className="phone" src="/work/preconfs-mob.jpg" alt="" width={780} height={1688} loading="lazy" decoding="async" />}
     </div>
   );
 }
@@ -61,14 +69,20 @@ function Products() {
     <section id="products" className="wrap section" aria-labelledby="products-title">
       <Head id="products-title" title={ui.products} note={ui.productsNote} />
       <ul className="products">
-        {products.map((p) => (
-          <li key={p.id} className={`product ${p.id}`}>
-            <Stage p={p} />
-            <div className="product-body">
-              <h3><a href={p.url} {...ext}>{p.name}</a></h3>
-              <span className="product-host">{host(p.url)}<ArrowUpRight size={14} aria-hidden="true" /></span>
-              <p className="product-what">{p.what}</p>
-              <p className="product-mine"><span>{ui.myPart}</span>{p.mine}</p>
+        {products.map((p, i) => (
+          <li key={p.id} className={`slot ${p.id}`} data-reveal="" style={delay(i === 2 ? 110 : 0)}>
+            <div className="product" data-lean="">
+              <div className="product-body">
+                <h3><a href={p.url} {...ext}>{p.name}</a></h3>
+                <p className="product-what">{p.what}</p>
+                <p className="product-mine"><span>{ui.myPart}</span>{p.mine}</p>
+                <span className="product-host">{host(p.url)}<ArrowUpRight size={14} aria-hidden="true" /></span>
+              </div>
+              <div className="stage" aria-hidden="true">
+                <div className="shot">
+                  <img src={`/work/${p.shot.slug}-long.jpg`} alt="" width={1800} height={p.shot.height} loading="lazy" decoding="async" />
+                </div>
+              </div>
             </div>
           </li>
         ))}
@@ -78,21 +92,25 @@ function Products() {
 }
 
 function Experience() {
+  let word = 0;
   return (
-    <section id="experience" className="wrap section split" aria-labelledby="experience-title">
-      <div>
-        <Head id="experience-title" title={ui.experience} />
-        {about.map((text) => <p key={text} className="about">{text}</p>)}
+    <section id="experience" className="wrap section" aria-labelledby="experience-title">
+      <Head id="experience-title" title={ui.experience} />
+      <p className="lead" data-reveal="">
+        {about[0].split(" ").map((w, i) => <span key={i} style={delay(word++ * 22)}>{w} </span>)}
+      </p>
+      <div className="career">
+        <p className="about" data-reveal="">{about[1]}</p>
+        <ol className="roles">
+          {experience.map((job, i) => (
+            <li key={job.company} data-reveal="" style={delay(i * 130)}>
+              <h3>{job.company}</h3>
+              <p className="role">{job.role}</p>
+              <p className="period">{job.period}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol className="roles">
-        {experience.map((job) => (
-          <li key={job.company}>
-            <h3>{job.company}</h3>
-            <p className="role">{job.role}</p>
-            <p className="period">{job.period}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
@@ -101,25 +119,7 @@ function Projects() {
   return (
     <section id="projects" className="wrap section" aria-labelledby="projects-title">
       <Head id="projects-title" title={ui.projects} note={ui.projectsNote} />
-      <ul className="projects">
-        {projects.map((p) => (
-          <li key={p.name} className="project">
-            <div className="project-info">
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-              <a className="link" href={p.repo} {...ext}><GithubLogo size={16} weight="fill" aria-hidden="true" />{ui.repository}</a>
-            </div>
-            <figure className="source">
-              <figcaption>
-                <span>{p.file}</span>
-                <a href={`${p.repo}/blob/main/${p.file}#L${p.key[0]}`} {...ext}>{ui.viewFile}<ArrowUpRight size={13} aria-hidden="true" /></a>
-              </figcaption>
-              <Code blocks={p.code} marked={p.key} />
-            </figure>
-          </li>
-        ))}
-      </ul>
+      <Explorer />
     </section>
   );
 }
@@ -146,18 +146,18 @@ function OpenSource() {
     <section id="open-source" className="wrap section" aria-labelledby="oss-title">
       <Head id="oss-title" title={ui.openSource} />
       <div className="prs">
-        <article className="pr">
+        <article className="pr" data-reveal="">
           <PrHead pr={arrow} />
+          <p className="speed"><span data-count={arrow.impact}>{arrow.impact}</span></p>
           <div className="bench" style={{ "--ratio": benchmark.ratio } as React.CSSProperties}>
             <span>{ui.before}</span><i /><b>{benchmark.before}</b>
             <span>{ui.after}</span><i /><b>{benchmark.after}</b>
           </div>
-          <p className="impact">{arrow.impact}.</p>
           <a className="link" href={arrow.url} {...ext}>{ui.viewPullRequest}<ArrowUpRight size={14} aria-hidden="true" /></a>
         </article>
-        <article className="pr">
+        <article className="pr" data-reveal="" style={delay(120)}>
           <PrHead pr={mypy} />
-          <p className="impact">{mypy.impact}.</p>
+          <p className="speed small">{mypy.impact}.</p>
           <a className="link" href={mypy.url} {...ext}>{ui.viewPullRequest}<ArrowUpRight size={14} aria-hidden="true" /></a>
         </article>
       </div>
@@ -168,23 +168,12 @@ function OpenSource() {
 function Stack() {
   return (
     <section id="stack" className="wrap section" aria-labelledby="stack-title">
-      <Head id="stack-title" title={ui.stack} />
+      <Head id="stack-title" title={ui.stack} note={ui.stackNote} />
       <dl className="stack">
-        {Object.entries(stack).map(([group, items]) => (
-          <div key={group}>
+        {Object.entries(stack).map(([group, items], i) => (
+          <div key={group} data-reveal="" style={delay(i * 70 - i * i * 4)}>
             <dt>{group}</dt>
-            <dd>
-              {items.map((item) => {
-                const mark = marks[item];
-                const Glyph = glyphs[item] ?? TerminalWindow;
-                return (
-                  <span key={item}>
-                    {mark ? <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d={mark.path} /></svg> : <Glyph size={15} aria-hidden="true" />}
-                    {item}
-                  </span>
-                );
-              })}
-            </dd>
+            <dd>{items.map((item) => <span key={item}><Mark name={item} />{item}</span>)}</dd>
           </div>
         ))}
       </dl>
@@ -198,7 +187,9 @@ export default function Page() {
       <a className="skip" href="#main">{ui.skipToContent}</a>
       <Header />
       <main id="main">
-        <Hero />
+        <Intro />
+        <Ticker />
+        <Facts />
         <Products />
         <Experience />
         <Projects />
@@ -206,7 +197,8 @@ export default function Page() {
         <Stack />
       </main>
       <footer id="contact" className="contact">
-        <div className="wrap">
+        <div className="floor" aria-hidden="true" />
+        <div className="wrap contact-copy" data-reveal="">
           <h2>{ui.contact}</h2>
           <a className="mail" href={links.email}>{address}</a>
           <div className="actions">
@@ -214,9 +206,10 @@ export default function Page() {
             <a className="button ghost" href={links.github} {...ext}><GithubLogo size={16} weight="fill" aria-hidden="true" />{ui.github}</a>
             <a className="button ghost" href={links.linkedin} {...ext}><LinkedinLogo size={16} weight="fill" aria-hidden="true" />{ui.linkedin}</a>
           </div>
-          <p className="sign">{hero.name}, {hero.role}</p>
         </div>
+        <p className="wrap sign">{hero.name}, {hero.role}</p>
       </footer>
+      <Effects />
     </>
   );
 }

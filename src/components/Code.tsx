@@ -19,7 +19,7 @@ export function Code({ blocks, marked }: { blocks: { from: number; text: string 
             {block.text.split("\n").map((line, i) => {
               const no = block.from + i;
               return (
-                <span key={no} className={`line${marked.includes(no) ? " key" : ""}`}>
+                <span key={no} className={`line${marked.includes(no) ? " key" : ""}`} style={{ animationDelay: `${(b * block.text.split("\n").length + i) * 28}ms` }}>
                   <span className="no">{no}</span>
                   <span>{paint(line)}</span>
                 </span>

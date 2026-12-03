@@ -6,12 +6,14 @@ export const hero = {
   tagline: "I build backend systems, Solana infrastructure, real-time data pipelines, and developer platforms.",
   proof: [
     { value: "~1,900", label: "customer workspaces moved to a new platform" },
+    { value: "3", label: "Solana products I work on" },
     { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
 
 /* The hero sentence, split so each area can drive the visual beside it. */
 export const areas = ["backend systems", "Solana infrastructure", "real-time data pipelines", "developer platforms"];
+export const areaTabs = ["Backend systems", "Solana infrastructure", "Data pipelines", "Developer platforms"];
 
 export const about = [
   "I'm a backend and infrastructure engineer at CLR3, where I work on Solana infrastructure products used by traders and developers: RPC nodes, real-time data streams and the platform that sells them.",
@@ -19,6 +21,14 @@ export const about = [
 ];
 
 export const products = [
+  {
+    id: "nodes",
+    name: "NoLimitNodes",
+    url: "https://nolimitnodes.com",
+    what: "Solana RPC infrastructure, Yellowstone gRPC and ShredStream.",
+    mine: "Platform migration, billing and gateway controls",
+    shot: { slug: "nolimitnodes", height: 1950 },
+  },
   {
     id: "shreds",
     name: "ShredStream.sh",
@@ -166,7 +176,8 @@ export const ui = {
   github: "GitHub",
   linkedin: "LinkedIn",
   seeProducts: "See products",
-  rotate: "Drag to rotate. Pick a phrase to reshape it.",
+  shapes: "What I build",
+  scroll: "Scroll",
   facts: "In numbers",
   products: "Products",
   productsNote: "Solana infrastructure and developer products I work on.",
@@ -174,6 +185,7 @@ export const ui = {
   experience: "Experience",
   projects: "Projects",
   projectsNote: "Public repositories, shown with a piece of their source.",
+  stackNote: "What I use to build and run these.",
   repository: "Repository",
   viewFile: "View file",
   openSource: "Open source",
