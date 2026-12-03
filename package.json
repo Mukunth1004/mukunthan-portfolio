@@ -21,7 +21,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "serve": "^14.2.8",
-    "simple-icons": "^16.39.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }

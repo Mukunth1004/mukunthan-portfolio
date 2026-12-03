@@ -12,7 +12,7 @@ export function CopyAddress({ address }: { address: string }) {
     return () => clearTimeout(t);
   }, [done]);
   return (
-    <button type="button" className="btn solid" onClick={() => navigator.clipboard?.writeText(address).then(() => setDone(true), () => {})}>
+    <button type="button" className="line-link" onClick={() => navigator.clipboard?.writeText(address).then(() => setDone(true), () => {})}>
       {done ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
       <span aria-live="polite">{done ? ui.copied : ui.copy}</span>
     </button>

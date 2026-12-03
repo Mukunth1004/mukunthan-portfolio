@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import { hero } from "@/content";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display", axes: ["wdth", "opsz"], display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
+const display = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-display", axes: ["wdth"], display: "swap" });
+const text = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--font-text", style: ["normal", "italic"], axes: ["opsz"], display: "swap" });
 
 const title = `${hero.name} · ${hero.role}`;
 const description = hero.tagline;
@@ -20,11 +19,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", url: "/", siteName: hero.name },
 };
 
-export const viewport: Viewport = { themeColor: "#080d1c" };
+export const viewport: Viewport = { themeColor: "#ff4b1f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${code.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

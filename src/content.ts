@@ -125,40 +125,34 @@ export const links = {
   email: "mailto:mukunth.s1004@gmail.com",
 };
 
-/* Interface labels, kept apart from the copy above. */
+/* Interface labels and editorial headings. */
 export const ui = {
   skipToContent: "Skip to content",
-  nav: { about: "About", work: "Work", products: "Products", openSource: "Open source", stack: "Stack", projects: "Projects", contact: "Contact" },
-  headings: {
-    metrics: "In numbers",
-    about: "The systems behind the products",
-    work: "Where I've built them",
-    products: "Four Solana products I work on",
-    openSource: "Open source, in review",
-    stack: "One connected toolchain",
-    projects: "Projects I built end to end",
-    contact: "Have a backend that has to be right?",
-  },
+  nav: { work: "Work", products: "Products", openSource: "Open source", projects: "Projects", contact: "Contact" },
   email: "Email me",
   github: "GitHub",
   linkedin: "LinkedIn",
+  numbers: "In numbers",
+  work: "Work",
+  products: "Products",
   myPart: "My part",
   visit: "Visit",
+  openSource: "Open source, in review",
   viewPullRequest: "View pull request",
-  viewCode: "View code",
+  sameSpeed: "Both lines are drawn at the same speed.",
+  stack: "What I work with",
+  projects: "Projects",
+  viewCode: "Code on GitHub",
+  contact: "Write to me.",
   copy: "Copy address",
   copied: "Copied",
 };
 
-/* The architecture drawn in the About section: a rewording of the two paragraphs above. */
-export const system = [
-  { title: "Traders and developers", note: "Who uses the products", nodes: ["Solana apps", "Trading tools"] },
-  { title: "The platform that sells them", note: "Has to be right every time", nodes: ["Billing", "Provisioning", "Frontend when needed"] },
-  { title: "Infrastructure products", note: "What they connect to", nodes: ["RPC nodes", "Real-time data streams"] },
-  { title: "Built and run with", note: "Day to day", nodes: ["Rust", "TypeScript", "PostgreSQL", "Kubernetes", "CI/CD"] },
-];
-
-/* Timings from the pull request benchmark, drawn to the same scale. */
-export const benchmarks: Record<string, { before: { label: string; value: string }; after: { label: string; value: string }; ratio: number }> = {
-  "apache/arrow-rs": { before: { label: "Before", value: "6.23 ms" }, after: { label: "After", value: "123 µs" }, ratio: 123 / 6230 },
+/* Short headings over the achievements, in the order they are listed. */
+export const chapters: Record<string, string[]> = {
+  CLR3: ["The migration", "Stream control", "Money, once"],
+  "Soft Suave Technologies": ["APIs", "Caching and data", "Releases"],
 };
+
+/* Timings from the pull request benchmark. */
+export const benchmark = { before: ["6.23", "ms"], after: ["123", "µs"], ratio: 123 / 6230 };
