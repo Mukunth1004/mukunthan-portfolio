@@ -12,7 +12,7 @@
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   /* advance widths in em of the lines that span the page, measured from the font */
   --em-first: 8.75;
-  --em-rest: 5.3;
+  --em-rest: 5.67;
   --em-nodes: 7.66;
   --em-quants: 6.37;
   --em-mail: 10.76;
@@ -45,7 +45,7 @@
 .name-fit { display: block; container-type: inline-size; }
 .name-line { position: relative; display: block; width: max-content; white-space: nowrap; line-height: 0.76; padding-block: 0.012em; }
 .wide .name-line { font-stretch: 125%; font-size: calc(100cqw / var(--em-first)); letter-spacing: -0.025em; }
-.tall .name-line { font-stretch: 62%; font-size: calc(100cqw / var(--em-rest)); letter-spacing: -0.008em; }
+.tall .name-line { font-stretch: 62%; font-size: calc(100cqw / var(--em-rest)); letter-spacing: 0.02em; font-kerning: none; }
 .name-ghost { display: block; visibility: hidden; }
 .strip { position: absolute; inset: 0; clip-path: inset(calc(var(--top) - 0.3px) -60vw calc(var(--bottom) - 0.3px) -60vw); }
 .strip-in, .strip-text { display: block; padding-block: 0.012em; }
