@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Newsreader } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { hero } from "@/content";
 import "./globals.css";
 
 const display = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-display", axes: ["wdth"], display: "swap" });
-const text = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--font-text", style: ["normal", "italic"], axes: ["opsz"], display: "swap" });
+const text = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const title = `${hero.name} · ${hero.role}`;
 const description = hero.tagline;
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", url: "/", siteName: hero.name },
 };
 
-export const viewport: Viewport = { themeColor: "#ff4b1f" };
+export const viewport: Viewport = { themeColor: "#0d1014" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
