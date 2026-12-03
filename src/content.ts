@@ -1,5 +1,4 @@
 // Single source of copy for the portfolio. GitHub README and LinkedIn use the same text.
-// Owner to confirm items marked CONFIRM before the site goes public.
 
 export const hero = {
   name: "Mukunthan Karuppaiah S",
@@ -22,18 +21,14 @@ export const about = [
 export const experience = [
   {
     company: "CLR3",
-    role: "Backend & Infrastructure Engineer", // CONFIRM title
-    period: "Feb 2026 – Present", // CONFIRM start date
+    role: "Backend & Infrastructure Engineer",
+    period: "Feb 2026 – Present",
     summary:
       "Solana infrastructure and the multi-brand platform that sells it: RPC, gRPC and shred streams, servers and GPU compute.",
     points: [
-      "Migrated a Solana RPC provider's customer base (~1,900 workspaces) onto a new multi-tenant platform with tenant isolation in PostgreSQL, per-workspace switches, a pilot phase and rollback rules.",
-      "Built the gRPC and shred-stream gateway operations: per-plan access, automatic data caps that pause only the gRPC stream at the allowance, and self-stopping timed trials.",
-      "Added per-connection kill to the Rust streaming gateway: operators list and close one live gRPC or WebSocket stream without touching the others (Redis markers and a poller).",
+      "Migrated a Solana RPC provider's customer base (~1,900 workspaces) onto a new multi-tenant platform: PostgreSQL tenant isolation, per-workspace switches, a pilot phase and rollback rules.",
+      "Added per-connection kill to the Rust streaming gateway: operators list and close one live gRPC or WebSocket stream without touching the others, using Redis markers and a poller.",
       "Designed the billing engine: Stripe subscriptions and add-ons, on-chain USDC/SOL payments, idempotent provisioning from webhooks and nightly reconcile jobs on Kubernetes.",
-      "Automated server provisioning on bare-metal hypervisors: paid order to placement by RAM and disk, VM build, and a one-time credential email (passwords are never stored), plus Firecracker microVM consoles.",
-      "Launched a Solana preconfirmation feed product in two days: gRPC docs, Go, Python and Node clients tested against the published .proto, and 142 pages live.",
-      "Run GitLab CI/CD on Kubernetes for 5+ sites: test, build, deploy and verify in about 68 seconds, with cert-manager TLS.",
     ],
     stack: ["Rust", "TypeScript", "Solana", "gRPC", "PostgreSQL", "Redis", "Kubernetes", "Stripe", "Firecracker", "GitLab CI"],
   },
@@ -41,11 +36,11 @@ export const experience = [
     company: "Soft Suave Technologies",
     role: "Software Development Engineer",
     period: "Aug 2025 – Jan 2026",
-    summary: "Full-stack product engineering: Python and Node.js backends, React and Next.js frontends.", // CONFIRM
+    summary: "Full-stack product engineering: Python and Node.js backends, React and Next.js frontends.",
     points: [
-      "Built FastAPI and Node.js services with PostgreSQL and Redis for client products.", // CONFIRM
-      "Shipped React and Next.js frontends in TypeScript with Redux state management.", // CONFIRM
-      "Containerised services with Docker and deployed them through GitLab CI/CD with Helm.", // CONFIRM
+      "Built FastAPI and Node.js REST services on PostgreSQL for client products.",
+      "Added Redis caching and async database migrations to keep releases zero-downtime.",
+      "Containerised services with Docker and deployed them through GitLab CI/CD with Helm.",
     ],
     stack: ["Python", "FastAPI", "Node.js", "React", "Next.js", "PostgreSQL", "Docker"],
   },
