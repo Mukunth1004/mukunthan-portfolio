@@ -7,7 +7,7 @@ export const hero = {
     "I build and run the backend behind Solana infrastructure products: RPC and data streaming, trading tools, server provisioning and billing.",
   proof: [
     { value: "~1,900", label: "customer workspaces moved to a new platform" },
-    { value: "4", label: "live Solana products I work on" },
+    { value: "4", label: "Solana products I work on" },
     { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
