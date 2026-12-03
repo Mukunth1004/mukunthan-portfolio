@@ -188,12 +188,12 @@ export default function Page() {
       <Header />
       <main id="main">
         <Intro />
+        <OpenSource />
+        <Products />
         <Ticker />
         <Facts />
-        <Products />
         <Experience />
         <Projects />
-        <OpenSource />
         <Stack />
       </main>
       <footer id="contact" className="contact">

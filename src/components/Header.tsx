@@ -5,10 +5,10 @@ import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import { hero, links, ui } from "@/content";
 
 const sections = [
+  ["open-source", ui.nav.openSource],
   ["products", ui.nav.products],
   ["experience", ui.nav.experience],
   ["projects", ui.nav.projects],
-  ["open-source", ui.nav.openSource],
   ["stack", ui.nav.stack],
   ["contact", ui.nav.contact],
 ] as const;
