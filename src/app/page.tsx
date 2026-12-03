@@ -7,8 +7,7 @@ import { about, benchmark, experience, hero, links, openSource, products, projec
 import { Code } from "@/components/Code";
 import { CopyAddress } from "@/components/CopyAddress";
 import { Header } from "@/components/Header";
-import { ShredField } from "@/components/ShredField";
-import { SlicedName } from "@/components/SlicedName";
+import { Intro } from "@/components/Intro";
 
 const address = links.email.replace("mailto:", "");
 const host = (url: string) => url.replace(/^https:\/\//, "");
@@ -22,23 +21,9 @@ const marks: Record<string, { path: string }> = {
 const glyphs: Record<string, typeof Database> = { SQL: Database, pgvector: Database, gRPC: Plugs, WebSockets: Plugs };
 
 function Hero() {
-  const [first, ...rest] = hero.name.toUpperCase().split(" ");
   return (
     <section id="top" className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <SlicedName label={hero.name} lines={[{ text: first, className: "wide" }, { text: rest.join(" "), className: "tall" }]} />
-          <p className="hero-role">{hero.role}</p>
-          <p className="hero-tagline">{hero.tagline}</p>
-          <div className="actions">
-            <a className="button" href="#products">{ui.seeProducts}</a>
-            <a className="button ghost" href={links.email}>{ui.email}</a>
-            <a className="button ghost" href={links.github} {...ext}><GithubLogo size={16} weight="fill" aria-hidden="true" />{ui.github}</a>
-            <a className="button ghost" href={links.linkedin} {...ext}><LinkedinLogo size={16} weight="fill" aria-hidden="true" />{ui.linkedin}</a>
-          </div>
-        </div>
-        <ShredField />
-      </div>
+      <Intro />
       <dl className="wrap facts" aria-label={ui.facts}>
         {hero.proof.map((p) => (
           <div key={p.value}>
@@ -61,13 +46,6 @@ function Head({ id, title, note }: { id: string; title: string; note?: string })
 }
 
 function Stage({ p }: { p: (typeof products)[number] }) {
-  if (!p.shot) {
-    return (
-      <div className="stage verbs" aria-hidden="true">
-        {ui.verbs.map((v) => <span key={v}>{v}</span>)}
-      </div>
-    );
-  }
   return (
     <div className="stage" aria-hidden="true">
       <div className="shot">

@@ -6,10 +6,12 @@ export const hero = {
   tagline: "I build backend systems, Solana infrastructure, real-time data pipelines, and developer platforms.",
   proof: [
     { value: "~1,900", label: "customer workspaces moved to a new platform" },
-    { value: "4", label: "Solana products I work on" },
     { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
+
+/* The hero sentence, split so each area can drive the visual beside it. */
+export const areas = ["backend systems", "Solana infrastructure", "real-time data pipelines", "developer platforms"];
 
 export const about = [
   "I'm a backend and infrastructure engineer at CLR3, where I work on Solana infrastructure products used by traders and developers: RPC nodes, real-time data streams and the platform that sells them.",
@@ -18,28 +20,12 @@ export const about = [
 
 export const products = [
   {
-    id: "nodes",
-    name: "NoLimitNodes",
-    url: "https://nolimitnodes.com",
-    what: "Solana RPC infrastructure, Yellowstone gRPC and ShredStream.",
-    mine: "Platform migration, billing and gateway controls",
-    shot: { slug: "nolimitnodes", height: 1950 },
-  },
-  {
     id: "shreds",
     name: "ShredStream.sh",
     url: "https://shredstream.sh",
     what: "Raw Solana shreds delivered over UDP.",
     mine: "Subscriptions, key registration and trials",
     shot: { slug: "shredstream", height: 1475 },
-  },
-  {
-    id: "quants",
-    name: "quants.sh",
-    url: "https://quants.sh",
-    what: "Solana trading platform with AI-assisted strategies and live trading.",
-    mine: "Product site and dashboard",
-    shot: null,
   },
   {
     id: "pre",
@@ -180,11 +166,11 @@ export const ui = {
   github: "GitHub",
   linkedin: "LinkedIn",
   seeProducts: "See products",
+  rotate: "Drag to rotate. Pick a phrase to reshape it.",
   facts: "In numbers",
   products: "Products",
   productsNote: "Solana infrastructure and developer products I work on.",
   myPart: "My part",
-  verbs: ["Ask the assistant", "Backtest it", "Trade it live"],
   experience: "Experience",
   projects: "Projects",
   projectsNote: "Public repositories, shown with a piece of their source.",
