@@ -7,7 +7,6 @@ export const hero = {
   proof: [
     { value: "~1,900", label: "customer workspaces moved to a new platform" },
     { value: "3", label: "Solana products I work on" },
-    { value: "Up to 50x", label: "faster decoding in my Apache Arrow pull request" },
   ],
 };
 
@@ -129,6 +128,7 @@ export const projects = [
   },
 ];
 
+/* Not shown on the site until a pull request is merged. */
 export const openSource = [
   {
     repo: "apache/arrow-rs",

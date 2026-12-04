@@ -3,7 +3,7 @@ import {
   siDocker, siFastapi, siGithubactions, siGitlab, siKubernetes, siLinux, siNextdotjs, siNginx, siNodedotjs,
   siPostgresql, siPython, siReact, siRedis, siRust, siSolana, siStripe, siTypescript,
 } from "simple-icons";
-import { about, benchmark, experience, hero, links, openSource, products, stack, ui } from "@/content";
+import { about, experience, hero, links, products, stack, ui } from "@/content";
 import { Effects } from "@/components/Effects";
 import { Explorer } from "@/components/Explorer";
 import { CopyAddress } from "@/components/CopyAddress";
@@ -124,47 +124,6 @@ function Projects() {
   );
 }
 
-function PrHead({ pr }: { pr: (typeof openSource)[number] }) {
-  return (
-    <>
-      <p className="pr-meta">
-        <GithubLogo size={16} weight="fill" aria-hidden="true" />
-        <a href={`https://github.com/${pr.repo}`} {...ext}>{pr.repo}</a>
-        <span>#{pr.number}</span>
-        <span>{pr.lang}</span>
-        <strong>{pr.status}</strong>
-      </p>
-      <h3>{pr.project}</h3>
-      <p className="pr-title">{pr.title}</p>
-    </>
-  );
-}
-
-function OpenSource() {
-  const [arrow, mypy] = openSource;
-  return (
-    <section id="open-source" className="wrap section" aria-labelledby="oss-title">
-      <Head id="oss-title" title={ui.openSource} />
-      <div className="prs">
-        <article className="pr" data-reveal="">
-          <PrHead pr={arrow} />
-          <p className="speed"><span data-count={arrow.impact}>{arrow.impact}</span></p>
-          <div className="bench" style={{ "--ratio": benchmark.ratio } as React.CSSProperties}>
-            <span>{ui.before}</span><i /><b>{benchmark.before}</b>
-            <span>{ui.after}</span><i /><b>{benchmark.after}</b>
-          </div>
-          <a className="link" href={arrow.url} {...ext}>{ui.viewPullRequest}<ArrowUpRight size={14} aria-hidden="true" /></a>
-        </article>
-        <article className="pr" data-reveal="" style={delay(120)}>
-          <PrHead pr={mypy} />
-          <p className="speed small">{mypy.impact}.</p>
-          <a className="link" href={mypy.url} {...ext}>{ui.viewPullRequest}<ArrowUpRight size={14} aria-hidden="true" /></a>
-        </article>
-      </div>
-    </section>
-  );
-}
-
 function Stack() {
   return (
     <section id="stack" className="wrap section" aria-labelledby="stack-title">
@@ -188,7 +147,6 @@ export default function Page() {
       <Header />
       <main id="main">
         <Intro />
-        <OpenSource />
         <Products />
         <Ticker />
         <Facts />
